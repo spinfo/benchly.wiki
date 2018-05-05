@@ -6,6 +6,14 @@ This describes how to setup a small example environment by:
 * [Setting up minio as an S3 API endpoint](#minio-storage)
 * [Configuring the application](#basic-configuration)
 
+To run the software **Java 8** needs to be available.
+
+To build the software, the `mvn` and `npm` commands need to be availble. Install on e.g. ubuntu with:
+
+```
+sudo apt install maven nodejs
+```
+
 ## Workbench server
 
 Download the [Strings & Structures Workbench project](https://github.com/spinfo/stringsnstructures) and do a standard build:
