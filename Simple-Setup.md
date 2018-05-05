@@ -112,28 +112,18 @@ In your browser navigate to [http://localhost:4567](http://localhost:4567).
 
 You can login using the dafault admin user:
 
-```
-mail: mail@example.com
-pass: change-this-password
-```
+* mail: `mail@example.com`
+* pass: `change-this-password`
 
-To **link the workbench instance** to the coordinator navigate to:
-
-```
-Servers > Add Server Contact
-```
+To **link the workbench instance** to the coordinator navigate to `Servers > Add Server Contact` in the web interface.
 
 Enter the address of the previously started workbench server in the `Endpoint` field and submit.
 
 * Endpoint: `http://localhost:4568`
 
-To **configure the storage location**, navigate to:
+To **configure the storage location**, navigate to `Storage > Add Storage Location` in the web interface.
 
-```
-Storage > Add Storage Location
-```
-
-and enter the following:
+Enter the following:
 
 * Provider: `aws-s3`
 * Identity: `THE-ACCESS-KEY` (from minio credentials)
