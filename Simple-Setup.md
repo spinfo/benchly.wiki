@@ -129,7 +129,7 @@ Enter the following:
 * Identity: `THE-ACCESS-KEY` (from minio credentials)
 * Credential: `THE-SECRET-KEY` (from minio credentials)
 * Container: `benchly`
-* Endpoint: `http:localhost:9000/benchly`
+* Endpoint: `http://localhost:9000/benchly`
 
 You should now see that storage location and be able to up- and download files to it from the Storage index page.
 
