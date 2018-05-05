@@ -8,10 +8,10 @@ This describes how to setup a small example environment by:
 
 To run the software **Java 8** needs to be available.
 
-To build the software, the `mvn` and `npm` commands need to be availble. Install on e.g. ubuntu with:
+To build the software, the `git`, `mvn` and `npm` commands need to be availble. Install on e.g. ubuntu with:
 
 ```
-sudo apt install maven nodejs
+sudo apt install git maven nodejs
 ```
 
 ## Workbench server
