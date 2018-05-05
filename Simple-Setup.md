@@ -127,7 +127,7 @@ and enter the following:
 * Container: `benchly`
 * Endpoint: `http:localhost:9000/benchly`
 
-You should now see that storage location and be able to up- and download files to it from Storage index page.
+You should now see that storage location and be able to up- and download files to it from the Storage index page.
 
 
 
