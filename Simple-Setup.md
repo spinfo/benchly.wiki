@@ -31,6 +31,10 @@ You should now get a 200 response with some JSON from:
 curl localhost:4568/status
 ```
 
+In a normal setup multiple instances of these workbench servers would be setup on different machines and connected to the coordinator as described below. For this example one instance is sufficient.
+
+Configuration of an instance can also be done with a configuration file in the path. ([Default configuration](https://github.com/spinfo/stringsnstructures/blob/master/src/main/resources/web/webserver.properties))
+
 ## Frontend
 
 Change back to your main directory, then download [the frontend](https://github.com/spinfo/benchly-frontend), install dependencies and build:
@@ -67,7 +71,9 @@ You should now be able to navigate to [localhost:4567](http://localhost:4567).
 
 ## Minio storage
 
-From your main directory download a [minio](https://minio.io) binary:
+Normally an external storage solution would be used to provide input/output files for the workflows. In this example [minio](https://minio.io) is used to set up a local S3 api.
+
+From your main directory download a minio binary:
 
 (This assumes a recent linux installation, for other download options see the [minio quickstart guide](https://docs.minio.io/docs/minio-quickstart-guide))
 
