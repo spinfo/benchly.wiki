@@ -113,7 +113,7 @@ Enter the address of the previously started workbench server in the `Endpoint` f
 
 * Endpoint: `http://localhost:4568`
 
-To configure the storage location, navigate to:
+To **configure the storage location**, navigate to:
 
 ```
 Storage > Add Storage Location
