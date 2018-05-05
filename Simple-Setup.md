@@ -1,8 +1,10 @@
-This describes how to setup a small example environment consisting of:
+This describes how to setup a small example environment by:
 
-* A Workbench server
-* A Workbench coordinator with frontend
-* A simulated S3 API endpoint (using [minio](https://minio.io))
+* [Settinng up a workbench server](#workbench-server)
+* [Setting up the frontend](#frontend)
+* [Setting up a workbench coordinator](#benchly-coordinator)
+* [Setting up minio as an S3 API endpoint](#minio-storage)
+* [Configuring the application](#basic-configuration)
 
 ## Workbench server
 
@@ -31,10 +33,11 @@ curl localhost:4568/status
 
 ## Frontend
 
-Download [the frontend](https://github.com/spinfo/benchly-frontend), install dependencies and build:
+Change back to your main directory, then download [the frontend](https://github.com/spinfo/benchly-frontend), install dependencies and build:
 
 ```
 git clone git@github.com:spinfo/benchly-frontend.git
+cd benchly-frontend
 npm install
 npm run build
 ```
@@ -43,7 +46,7 @@ This mainly builds the files `dist/build.js` and `dist/build.js.map`. Together w
 
 ## benchly coordinator
 
-Download and do a standard build:
+Change back to your main directory, then download [the coordinator](https://github.com/spinfo/benchly) and do a standard build:
 
 ```
 git clone git@github.com:spinfo/benchly.git
@@ -54,16 +57,78 @@ mvn clean package
 Now run it using an sqlite database file and directly serve the frontend.
 
 ```
+export BENCHLY_SHARED_SECRET="dummy-shared-secret-for-testing"
 java -jar target/benchly.jar --jdbc-url="jdbc:sqlite:/tmp/benchly.sqlite" --frontend-path="../benchly-frontend"
 ```
 
 Alternatively you may configure a mysql database and use an appropriate jdbc url for the connection. The frontend paramter may be omitted, e.g. if you wish to serve it via a separate web server.
 
-You should now be able to navigate to [localhost:4567](localhost:4567).
+You should now be able to navigate to [localhost:4567](http://localhost:4567).
 
 ## Minio storage
 
-(To be continued)
+From your main directory download a minio binary:
+
+(This assumes a recent linux installation, for other download options see the [minio quickstart guide](https://docs.minio.io/docs/minio-quickstart-guide))
+
+```
+wget https://dl.minio.io/server/minio/release/linux-amd64/minio
+```
+
+Setup a data directory `storage` with a bucket `benchly` and serve it using minio.
+
+```
+mkdir -p storage/benchly
+chmod u+x ./minio
+./minio server ./storage
+```
+
+On startup you are greeted (among other things) with credentials for the login, which we will need later e.g.:
+
+```
+AccessKey: THE-ACCESS-KEY
+SecretKey: THE-SECRET-KEY
+```
+
+These can also be found in the minio config, which should be at `~/.minio/config.json`.
+
+## Basic configuration
+
+In your browser navigate to [http://localhost:4567](http://localhost:4567).
+
+You can login using the dafault admin user:
+
+```
+mail: mail@example.com
+pass: change-this-password
+```
+
+To **link the workbench instance** to the coordinator navigate to:
+
+```
+Servers > Add Server Contact
+```
+
+Enter the address of the previously started workbench server in the `Endpoint` field and submit.
+
+* Endpoint: `http://localhost:4568`
+
+To configure the storage location, navigate to:
+
+```
+Storage > Add Storage Location
+```
+
+and enter the following:
+
+* Provider: `aws-s3`
+* Identity: `THE-ACCESS-KEY` (from minio credentials)
+* Credential: `THE-SECRET-KEY` (from minio credentials)
+* Container: `benchly`
+* Endpoint: `http:localhost:9000/benchly`
+
+You should now see that storage location and be able to up- and download files to it from Storage index page.
+
 
 
 
