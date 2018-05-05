@@ -67,7 +67,7 @@ You should now be able to navigate to [localhost:4567](http://localhost:4567).
 
 ## Minio storage
 
-From your main directory download a minio binary:
+From your main directory download a [minio](https://minio.io) binary:
 
 (This assumes a recent linux installation, for other download options see the [minio quickstart guide](https://docs.minio.io/docs/minio-quickstart-guide))
 
@@ -75,7 +75,7 @@ From your main directory download a minio binary:
 wget https://dl.minio.io/server/minio/release/linux-amd64/minio
 ```
 
-Setup a data directory `storage` with a bucket `benchly` and serve it using minio.
+Setup a data directory `storage` with a bucket `benchly` and serve it.
 
 ```
 mkdir -p storage/benchly
