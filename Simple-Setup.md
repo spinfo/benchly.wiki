@@ -45,7 +45,7 @@ The following runs the webserver on port `4568` using `/tmp/workbench.sqlite` as
 
 ```
 export BENCHLY_SHARED_SECRET="dummy-shared-secret-for-testing"
-java -jar target/release/modulewebserver.jar -n workbench1 -p 4568 --db-file='/tmp/workbench.sqlite'
+java -jar target/release/modulewebserver.jar -n workbench1 -p 4568 --db-file='../db/workbench.sqlite'
 ```
 
 The environment variable `BENCHLY_SHARED_SECRET` is used to encrypt storage credentials between workbench server and coordinator without exposing the real credential to the applications user.
@@ -87,7 +87,7 @@ Now run it using an sqlite database file and directly serve the frontend.
 
 ```
 export BENCHLY_SHARED_SECRET="dummy-shared-secret-for-testing"
-java -jar target/benchly.jar --jdbc-url="jdbc:sqlite:/tmp/benchly.sqlite" --frontend-path="../benchly-frontend"
+java -jar target/benchly.jar --jdbc-url="jdbc:sqlite:../db/benchly.sqlite" --frontend-path="../benchly-frontend"
 ```
 
 Alternatively you may configure a mysql database and use an appropriate jdbc url for the connection. The frontend paramter may be omitted, e.g. if you wish to serve it via a separate web server.
