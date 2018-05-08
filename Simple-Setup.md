@@ -6,25 +6,42 @@ This describes how to setup a small example environment by:
 * [Setting up minio as an S3 API endpoint](#minio-storage)
 * [Configuring the application](#basic-configuration)
 
+During this setup the following directories will be created. They are assumed to be in a single location:
+
+```
+log/
+db/
+storage/benchly
+benchly/
+benchly-frontend/
+stringsnstructures/
+```
+
 To run the software **Java 8** needs to be available.
 
 To build the software, the `git`, `mvn` and `npm` commands need to be availble. Install on e.g. ubuntu with:
 
 ```
-sudo apt install git maven nodejs
+sudo apt install git maven npm
 ```
 
 ## Workbench server
 
+Set up the log and db folders:
+
+```
+mkdir -p log db
+```
+
 Download the [Strings & Structures Workbench project](https://github.com/spinfo/stringsnstructures) and do a standard build:
 
 ```
-git clone git@github.com:spinfo/stringsnstructures.git
+git clone https://github.com/spinfo/stringsnstructures.git
 cd stringsnstructures 
 mvn clean package
 ```
 
-Run the webserver on port `4568` using `/tmp/workbench.sqlite` as the database location. The `-n` option is a name that has to be unique for each instance connected to the workbench coordinator (that we will set up later.)
+The following runs the webserver on port `4568` using `/tmp/workbench.sqlite` as the database location. The `-n` option is a name that has to be unique for each instance connected to the workbench coordinator (that we will set up later.)
 
 ```
 export BENCHLY_SHARED_SECRET="dummy-shared-secret-for-testing"
@@ -48,7 +65,7 @@ Configuration of an instance can also be done with a configuration file in the p
 Change back to your main directory, then download [the frontend](https://github.com/spinfo/benchly-frontend), install dependencies and build:
 
 ```
-git clone git@github.com:spinfo/benchly-frontend.git
+git clone https://github.cnpom/spinfo/benchly-frontend.git
 cd benchly-frontend
 npm install
 npm run build
@@ -61,7 +78,7 @@ This mainly builds the files `dist/build.js` and `dist/build.js.map`. Together w
 Change back to your main directory, then download [the coordinator](https://github.com/spinfo/benchly) and do a standard build:
 
 ```
-git clone git@github.com:spinfo/benchly.git
+git clone https://github.com/spinfo/benchly.git
 cd benchly
 mvn clean package
 ```
