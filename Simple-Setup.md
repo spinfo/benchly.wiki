@@ -17,7 +17,7 @@ benchly-frontend/
 stringsnstructures/
 ```
 
-To run the software **Java 8** needs to be available.
+To run the software **Java 8** needs to be available (including a JDK if it has to be built).
 
 To build the software, the `git`, `mvn` and `npm` commands need to be availble. Install on e.g. ubuntu with:
 
@@ -41,7 +41,7 @@ cd stringsnstructures
 mvn clean package
 ```
 
-The following runs the webserver on port `4568` using `/tmp/workbench.sqlite` as the database location. The `-n` option is a name that has to be unique for each instance connected to the workbench coordinator (that we will set up later.)
+The following runs the webserver on port `4568` using `db/workbench.sqlite` as the database location. The `-n` option is a name that has to be unique for each instance connected to the workbench coordinator (that we will set up later.)
 
 ```
 export BENCHLY_SHARED_SECRET="dummy-shared-secret-for-testing"
@@ -146,11 +146,18 @@ Enter the following:
 * Identity: `THE-ACCESS-KEY` (from minio credentials)
 * Credential: `THE-SECRET-KEY` (from minio credentials)
 * Container: `benchly`
-* Endpoint: `http://localhost:9000/benchly`
+* Endpoint: `http://[hostname]:9000/benchly`
 
-You should now see that storage location and be able to up- and download files to it from the Storage index page.
+The container name `benchly` refers to the folder name of `storage/benchly` created above, that will be served by minio roughly like an S3 bucket.
 
+The string `[hostname]` is your computers local hostname. You can find this out using the command `hostname` or looking into `/etc/hostname`. (Neither an IP-Address nor `localhost` will work here as the S3 API lookup done by the coordinator requires a domain name which can have subdomains.
 
+NOTE: The coordinator will look for `benchly.[hostname]` when accessing the storage. Depending on your systems dns resolution, you might have to add that subdomain to your `/etc/hosts` file by adding it to the line reading `127.0.1.1 [hostname]`. Change this to:
 
+```
+127.0.1.1	[hostname] benchly.[hostname]
+```
+
+You should now see that storage location and be able to up- and download files to it from the Storage index page of the web frontend.
 
 
