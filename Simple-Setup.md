@@ -150,9 +150,9 @@ Enter the following:
 
 The container name `benchly` refers to the folder name of `storage/benchly` created above, that will be served by minio roughly like an S3 bucket.
 
-The string `[hostname]` is your computers local hostname. You can find this out using the command `hostname` or looking into `/etc/hostname`. (Neither an IP-Address nor `localhost` will work here as the S3 API lookup done by the coordinator requires a domain name which can have subdomains.
+The string `[hostname]` is your computers local hostname. You can find this out using the command `hostname` or looking into `/etc/hostname`. (Neither an IP-Address nor `localhost` will work here as the S3 API lookup done by the coordinator requires a domain name which can have subdomains.)
 
-NOTE: The coordinator will look for `benchly.[hostname]` when accessing the storage. Depending on your systems dns resolution, you might have to add that subdomain to your `/etc/hosts` file by adding it to the line reading `127.0.1.1 [hostname]`. Change this to:
+NOTE: The coordinator will look for `benchly.[hostname]` when accessing the storage. Depending on your system's dns resolution, you likely have to add that subdomain to your `/etc/hosts` file by adding it to the line reading `127.0.1.1 [hostname]`. Change this to:
 
 ```
 127.0.1.1	[hostname] benchly.[hostname]
